@@ -1,0 +1,4 @@
+cedula,tipo_bono,monto,frecuencia,concepto
+V-12345678,Producción,50.00,mensual,Bono por cumplimiento de meta
+V-20111222,Alimentación,40.00,mensual,Cesta ticket
+V-99999999,Transporte,20.00,mensual,Bono transporte

@@ -1,0 +1,5 @@
+cedula,nombre,apellido,email,cargo,departamento,fecha_ingreso,salario_base,moneda,frecuencia_pago
+V-12345678,María,González,maria.gonzalez@laespiga.com,Panadera,Producción,2021-03-15,850.00,USD,quincenal
+V-18765432,José,Pérez,jose.perez@laespiga.com,Cajero,Ventas,2022-07-01,600.00,USD,quincenal
+V-20111222,Ana,Rodríguez,,Administradora,Administración,2019-11-04,1200.00,USD,mensual
+V-15333444,Luis,Martínez,luis.m@laespiga.com,Repartidor,Logística,2023-01-09,550.00,USD,semanal

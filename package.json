@@ -1,0 +1,12 @@
+{
+  "name": "koga",
+  "version": "0.1.0",
+  "description": "Sistema de importación, normalización y validación de datos de nómina",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mariallh/koga.git"
+  },
+  "scripts": {}
+}
