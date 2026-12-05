@@ -11,8 +11,8 @@ dist/
 !.env.example
 
 # Datos de la aplicación y salidas generadas (privacidad)
-data/
-output/
+/data/
+/output/
 
 # Pruebas
 coverage/
