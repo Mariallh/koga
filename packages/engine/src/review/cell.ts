@@ -1,9 +1,10 @@
 import type { BlockId } from "../model/blocks";
 import type { AmountError, AmountWarning } from "../normalize/parseAmount";
+import type { DateError, DateWarning } from "../normalize/parseDate";
 
-/** Códigos de advertencia de los normalizadores (por ahora, solo montos). */
-export type WarningCode = AmountWarning;
-export type InvalidReason = AmountError;
+/** Códigos de advertencia de los normalizadores (montos y fechas). */
+export type WarningCode = AmountWarning | DateWarning;
+export type InvalidReason = AmountError | DateError;
 
 /** Montos como número; fechas y textos como cadena. */
 export type CellValue = string | number;
