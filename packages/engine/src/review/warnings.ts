@@ -24,6 +24,10 @@ export const WARNING_CATALOG: Record<WarningCode, WarningInfo> = {
     ambiguous: false,
     message: "Tiene más de dos decimales. Se sugiere {suggested}. ¿Aplicar?",
   },
+  ambiguous_date: {
+    ambiguous: true,
+    message: "La fecha puede leerse como día/mes o como mes/día. Se sugiere {suggested}. ¿Aplicar?",
+  },
 };
 
 /**
