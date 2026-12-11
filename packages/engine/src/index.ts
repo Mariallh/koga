@@ -8,3 +8,9 @@ export * from "./review/cell";
 export * from "./review/warnings";
 export * from "./review/groups";
 export * from "./review/actions";
+export {
+  matchHeader,
+  type HeaderCandidate,
+  type HeaderMatchResult,
+  type MatchHeaderOptions,
+} from "./mapping/matchHeader";
