@@ -1,6 +1,6 @@
 import type { BlockId } from "../model/blocks";
 import { normalizeHeader } from "./normalizeHeader";
-import { characterSimilarity } from "./textSimilarity";
+import { characterSimilarity, readCell } from "./textSimilarity";
 import { headerSynonyms } from "./headerSynonyms";
 import { buildSynonymIndex, type FieldId } from "./synonymIndex";
 
@@ -72,18 +72,17 @@ function orderedTokenSimilarity(a: string, b: string): number {
 
   for (const tokenA of tokensA) {
     const current = new Array<number>(tokensB.length + 1).fill(0);
-    for (let j = 0; j < tokensB.length; j++) {
-      const match = tokenSimilarity(tokenA, tokensB[j]!);
+
+    for (const [j, tokenB] of tokensB.entries()) {
       current[j + 1] = Math.max(
-        previous[j + 1]!,
-        current[j]!,
-        previous[j]! + match,
+        readCell(previous, j + 1),
+        readCell(current, j),
+        readCell(previous, j) + tokenSimilarity(tokenA, tokenB),
       );
     }
     previous = current;
   }
-
-  return previous[tokensB.length]! / Math.max(tokensA.length, tokensB.length);
+  return readCell(previous, tokensB.length) / Math.max(tokensA.length, tokensB.length);
 }
 
 /**

@@ -17,7 +17,7 @@ const ORDER_WEIGHT = 0.35;
  * algoritmo garantiza que el índice existe; si algún día no fuera así, falla
  * con un mensaje claro en lugar de propagar un `undefined` (que `!` ocultaría).
  */
-function readCell(row: readonly number[], index: number): number {
+export function readCell(row: readonly number[], index: number): number {
   const value = row[index];
 
   if (value === undefined) {
