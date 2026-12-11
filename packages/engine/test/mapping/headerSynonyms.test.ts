@@ -14,28 +14,22 @@ describe("headerSynonyms: validez del diccionario", () => {
 });
 
 describe("headerSynonyms: completitud", () => {
-  // Validez y completitud son propiedades distintas. buildSynonymIndex no
-  // exige que todos los campos estén (permite diccionarios parciales para
-  // tests), pero el diccionario de producción sí debe cubrirlos todos:
-  // un campo sin alias nunca se reconoce por nombre.
-  it("todo campo del modelo tiene al menos un alias", () => {
-    for (const block of BLOCK_IDS) {
-      for (const field of BLOCKS[block].fields) {
-        const aliases = headerSynonyms[block][field.id];
+  // Validez y completitud son propiedades distintas. buildSynonymIndex permite
+  // diccionarios parciales (para tests), pero el de producción debe cubrir todos
+  // los campos: un campo sin alias nunca se reconoce por nombre.
+  it.each(BLOCK_IDS)("todo campo de %s tiene al menos un alias", (block) => {
+    for (const field of BLOCKS[block].fields) {
+      const aliases = headerSynonyms[block][field.id];
 
-        expect(
-          aliases?.length,
-          `${block}.${field.id} debe tener al menos un alias`,
-        ).toBeGreaterThan(0);
-      }
+      expect(aliases?.length, `${block}.${field.id} debe tener al menos un alias`).toBeGreaterThan(0);
     }
   });
 });
 
 describe("headerSynonyms: alias comunes", () => {
-  // Fija los 11 alias sin sufijo. Si alguien los quita, el test falla y
-  // dice cuál. Es la decisión que convierte 20 de 33 encabezados en exact
-  // y 30 de 33 cuando se combinan con los existentes.
+  // Fija los 11 alias sin sufijo. Si alguien los quita, el test falla y dice
+  // cuál. Con ellos, los encabezados de los archivos de ejemplo que coinciden
+  // exacto pasan de 20 a 30 de 33.
   it.each([
     ["employees", "nombre", "firstName"],
     ["employees", "apellido", "lastName"],
